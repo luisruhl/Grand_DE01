@@ -1,0 +1,78 @@
+﻿<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GTA-RP Event-Übersicht</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="wrap header">
+  <div>
+    <h1>Event-Übersicht</h1>
+    <p class="muted">Suche & Filter für GTA-RP Events (Teilnehmer, Orga, Admin, IC, Dimension).</p>
+  </div>
+</header>
+
+<main class="wrap layout">
+  <section class="card filters">
+    <h2>Filter</h2>
+
+    <label class="field">
+      <span>Suche (Titel/Tags/Beschreibung)</span>
+      <input id="q" type="search" placeholder="z. B. Rennen, Quiz, Boxen, Foto, Heist…" />
+    </label>
+
+    <div class="row">
+      <label class="field">
+        <span>Gewünschte Teilnehmerzahl (1–100)</span>
+        <input id="wantedParticipants" type="range" min="1" max="100" value="20" />
+        <div class="hint">Auswahl: <strong id="wantedParticipantsVal">20</strong></div>
+        <div class="hint2">Event passt, wenn <strong>Max. Teilnehmer</strong> ≥ Auswahl</div>
+      </label>
+
+      <label class="field">
+        <span>Veranstalter benötigt (max.)</span>
+        <input id="orgNeededMax" type="range" min="0" max="10" value="4" />
+        <div class="hint">Bis: <strong id="orgNeededMaxVal">4</strong></div>
+      </label>
+    </div>
+
+    <div class="row2">
+      <label class="check"><input id="adminRequired" type="checkbox" /> Admin nötig</label>
+      <label class="check"><input id="icEvent" type="checkbox" /> IC-Event</label>
+      <label class="check"><input id="registrationRequired" type="checkbox" /> Anmeldung nötig</label>
+    </div>
+
+    <div class="row">
+      <label class="field">
+        <span>Dimension</span>
+        <select id="dimension">
+          <option value="all">Alle</option>
+          <option value="normal">Normal</option>
+          <option value="parallel">Parallel</option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Kategorie</span>
+        <select id="category">
+          <option value="all">Alle</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="row actions">
+      <button id="reset" type="button">Zurücksetzen</button>
+      <div class="muted" id="count">0 Events</div>
+    </div>
+  </section>
+
+  <section class="results">
+    <div id="cards" class="cards"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
