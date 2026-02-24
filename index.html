@@ -7,6 +7,19 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+<script>
+const PASSWORD = "95697";
+
+if (localStorage.getItem("access_granted") !== "true") {
+    const userInput = prompt("🔐 Bitte Passwort eingeben:");
+    if (userInput === PASSWORD) {
+        localStorage.setItem("access_granted", "true");
+    } else {
+        document.body.innerHTML = "<h1 style='color:white;text-align:center;margin-top:20%;font-family:sans-serif;'>Zugriff verweigert</h1>";
+        throw new Error("Falsches Passwort");
+    }
+}
+</script>
 <header class="wrap header">
   <div>
     <h1>Event-Übersicht</h1>
@@ -76,3 +89,4 @@
 <script src="app.js"></script>
 </body>
 </html>
+
